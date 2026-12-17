@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+:root {
+  --royal-blue: #001B3A;
+  --royal-deep: #001126;
+  --gold: #C9A24B;
+  --gold-light: #FFE18D;
+  --grey: #B0B0B0;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+}
+
+html {
+  background-color: var(--royal-blue);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--royal-blue);
+  color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--black);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-inter,
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.bg-royal {
+  background-color: #001B3A;
+}
+
+.text-royal {
+  color: #001B3A;
+}
+
+.bg-gold {
+  background-color: #C9A24B;
+}
+
+.text-gold {
+  color: #C9A24B;
+}
+
+.border-gold {
+  border-color: #C9A24B;
+}
+
+.border-grey-subtle {
+  border-color: rgba(176, 176, 176, 0.2);
+}
+
+/* Subtle luxury grid texture */
+.bg-luxury-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 162, 75, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 162, 75, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* $10k Luxury Gold Neon Hover Card */
+.neon-gold-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neon-gold-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 225, 141, 0.16),
+    rgba(201, 162, 75, 0.06) 35%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.neon-gold-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 225, 141, 0.09),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.neon-gold-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 225, 141, 0.72) !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(201, 162, 75, 0.38),
+    0 0 58px rgba(201, 162, 75, 0.16),
+    inset 0 0 18px rgba(255, 225, 141, 0.08);
+}
+
+.neon-gold-card:hover::before {
+  opacity: 1;
+}
+
+.neon-gold-card:hover::after {
+  left: 140%;
+}
+
+.neon-gold-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary Gold Neon Button with Sheen Sweep */
+.neon-gold-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              background-color 0.25s ease;
+}
+
+.neon-gold-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -90%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.neon-gold-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 0 24px rgba(255, 225, 141, 0.65),
+    0 0 52px rgba(201, 162, 75, 0.35);
+}
+
+.neon-gold-btn:hover::after {
+  left: 135%;
+}
+
+/* Secondary Outline Gold Neon Pill */
+.neon-gold-outline {
+  transition: transform 0.28s ease,
+              border-color 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.35s ease,
+              background-color 0.3s ease;
+}
+
+.neon-gold-outline:hover {
+  transform: translateY(-2px);
+  border-color: #FFE18D !important;
+  color: #FFE18D !important;
+  background-color: rgba(201, 162, 75, 0.1);
+  box-shadow:
+    0 0 18px rgba(201, 162, 75, 0.38),
+    inset 0 0 12px rgba(201, 162, 75, 0.12);
+}
+
+/* Animated Metallic Gold Gradient Text */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(90deg, #C9A24B 0%, #FFE69A 35%, #C9A24B 65%, #FFF2C2 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s ease-in-out infinite;
+}
+
+/* Scrollbar luxury */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #001126;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFE18D, #C9A24B);
+  border-radius: 3px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

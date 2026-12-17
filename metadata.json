@@ -1,0 +1,6 @@
+{
+  "name": "FIT IN International - Luxury Fitness & Wellness Club Yaoundé",
+  "description": "Yaoundé's most prestigious fitness and lifestyle club located at Golf Bastos. Sport, spa, sauna, hammam, coworking, and elite coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
